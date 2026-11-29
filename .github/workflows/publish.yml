@@ -37,7 +37,13 @@ jobs:
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GH_PAT }}
           PULL_REQUEST: ${{ github.event.pull_request.number }}
-        run: brew pr-pull --debug --tap="$GITHUB_REPOSITORY" "$PULL_REQUEST"
+        # pr-pull starts from $GITHUB_SHA, which under pull_request is the pull
+        # request's merge commit: it would see no changed formulae and skip the
+        # bottles. Point it at main, where the previous step left the tap.
+        run: |
+          tap="$(brew --repository "$GITHUB_REPOSITORY")"
+          GITHUB_SHA="$(git -C "$tap" rev-parse HEAD)" \
+            brew pr-pull --debug --tap="$GITHUB_REPOSITORY" "$PULL_REQUEST"
 
       - name: Push commits
         uses: Homebrew/actions/git-try-push@main
