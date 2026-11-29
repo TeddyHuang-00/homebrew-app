@@ -5,6 +5,7 @@ class TataCli < Formula
   url "https://github.com/TeddyHuang-00/TATA/archive/refs/tags/v2.1.1.tar.gz"
   sha256 "03cb0a2ab57f65ba31f6665cf1d2524ed70e4e04fbd90d1290aaddf96b174978"
   license "MIT"
+  revision 1
   head "https://github.com/TeddyHuang-00/TATA.git", branch: "main"
 
   depends_on "rust" => :build
