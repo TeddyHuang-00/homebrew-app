@@ -2,17 +2,10 @@
 class TataCli < Formula
   desc "Grade Canvas assignments with AI: command-line tool and MCP server"
   homepage "https://github.com/TeddyHuang-00/TATA"
-  url "https://github.com/TeddyHuang-00/TATA/archive/refs/tags/v2.6.0.tar.gz"
-  sha256 "07a3308bd6890eb2be124e13811d65365d1ea506bb71f0ca45ecabdb01c08eb4"
+  url "https://github.com/TeddyHuang-00/TATA/archive/refs/tags/v2.6.1.tar.gz"
+  sha256 "dd096d2b2910407164102df57320335ffffb93dd3f4bf518e89fa43fba8a28d7"
   license "MIT"
   head "https://github.com/TeddyHuang-00/TATA.git", branch: "main"
-
-  bottle do
-    root_url "https://github.com/TeddyHuang-00/homebrew-app/releases/download/tata-cli-2.6.0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "9e9f401aba580c2dd28a2697214dd7b8f67f3a21195e791c6cefbb1760acdc86"
-    sha256 cellar: :any,                 arm64_linux:  "e102157f384b45bf07086633df0667cc388410411250a56f5c4d799a055a7930"
-    sha256 cellar: :any,                 x86_64_linux: "c5a77a2860ea0563521d774a949208eec7f72dc1bf8b1c7830ad3755669b3dc4"
-  end
 
   depends_on "rust" => :build
 
