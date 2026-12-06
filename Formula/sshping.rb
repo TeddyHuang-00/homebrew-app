@@ -7,6 +7,13 @@ class Sshping < Formula
   license "MIT"
   head "https://github.com/TeddyHuang-00/sshping.git", branch: "main"
 
+  bottle do
+    root_url "https://github.com/TeddyHuang-00/homebrew-app/releases/download/sshping-0.5.2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "76288b2ccc1af89fd8393855d62a32280728b88049cf86368c7896c4e0cf6a2a"
+    sha256 cellar: :any,                 arm64_linux:  "aeba00ec3b584e8b3c28ee8e44af9192f2aeb3ebdb66d149e3925676fdbe3aeb"
+    sha256 cellar: :any,                 x86_64_linux: "92208974cb2f1b49ee352544719570ef2843c51a7baad479a6f8f7daa6cc9043"
+  end
+
   depends_on "rust" => :build
   depends_on "openssl@3"
   on_linux do
