@@ -2,23 +2,12 @@
 class Sshping < Formula
   desc "SSH-based ping that measures echo latency and transfer speed"
   homepage "https://github.com/TeddyHuang-00/sshping"
-  url "https://github.com/TeddyHuang-00/sshping/archive/refs/tags/v0.5.2.tar.gz"
-  sha256 "f550a0eb10b17bba3144be98d8017da2b1a594921f8b8c2964e9355238bed2ef"
+  url "https://github.com/TeddyHuang-00/sshping/archive/refs/tags/v0.5.3.tar.gz"
+  sha256 "e89753d7ed784e77c38377febf5e291da11568311a2b77f961caf1c4c4274112"
   license "MIT"
   head "https://github.com/TeddyHuang-00/sshping.git", branch: "main"
 
-  bottle do
-    root_url "https://github.com/TeddyHuang-00/homebrew-app/releases/download/sshping-0.5.2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "76288b2ccc1af89fd8393855d62a32280728b88049cf86368c7896c4e0cf6a2a"
-    sha256 cellar: :any,                 arm64_linux:  "aeba00ec3b584e8b3c28ee8e44af9192f2aeb3ebdb66d149e3925676fdbe3aeb"
-    sha256 cellar: :any,                 x86_64_linux: "92208974cb2f1b49ee352544719570ef2843c51a7baad479a6f8f7daa6cc9043"
-  end
-
   depends_on "rust" => :build
-  depends_on "openssl@3"
-  on_linux do
-    depends_on "zlib"
-  end
 
   def install
     system "cargo", "install", *std_cargo_args
@@ -26,7 +15,7 @@ class Sshping < Formula
     zsh_completion.install "target/release/completions/_sshping"
     fish_completion.install "target/release/completions/sshping.fish"
     pwsh_completion.install "target/release/completions/_sshping.ps1"
-    man.install "target/release/man/sshping.1"
+    man1.install "target/release/man/sshping.1"
   end
 
   test do
