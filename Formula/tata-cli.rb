@@ -7,6 +7,13 @@ class TataCli < Formula
   license "MIT"
   head "https://github.com/TeddyHuang-00/TATA.git", branch: "main"
 
+  bottle do
+    root_url "https://github.com/TeddyHuang-00/homebrew-app/releases/download/tata-cli-2.8.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "aefdf177aeabca39df543bd571064a42a74d7b2646b46cac26a945a3b88fe14a"
+    sha256 cellar: :any,                 arm64_linux:  "f0ca236f193bfb54c438fd828be4a078d437f0a5e7b8975b3220ac8466d79e9c"
+    sha256 cellar: :any,                 x86_64_linux: "f23023dd88fb7def4267f60a5a4019ec88915eaf12e5e0a224f66d5f09c32878"
+  end
+
   depends_on "rust" => :build
 
   def install
