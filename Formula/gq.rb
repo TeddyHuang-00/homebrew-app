@@ -7,6 +7,12 @@ class Gq < Formula
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/TeddyHuang-00/gq.git", branch: "main"
 
+  bottle do
+    root_url "https://github.com/TeddyHuang-00/homebrew-app/releases/download/gq-0.4.0"
+    sha256 cellar: :any, arm64_linux:  "36b79c5f9ef642a4d80785d3d66388d2d06575404d087e8802424e7a51b7e3d3"
+    sha256 cellar: :any, x86_64_linux: "9ec5bd6e574b941adc2ab31d38c0e36786a8221b0635791c8d4ee71e60057761"
+  end
+
   depends_on "rust" => :build
   depends_on :linux
 
