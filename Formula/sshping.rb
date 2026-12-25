@@ -2,17 +2,10 @@
 class Sshping < Formula
   desc "SSH-based ping that measures echo latency and transfer speed"
   homepage "https://github.com/TeddyHuang-00/sshping"
-  url "https://github.com/TeddyHuang-00/sshping/archive/refs/tags/v0.5.4.tar.gz"
-  sha256 "d699f4b17f5f7c535e49d226654c45742d73808d54c5f96108e98fd7bb5ffc17"
+  url "https://github.com/TeddyHuang-00/sshping/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "ecc82bc65a2ed284a6b65a29a44afa56369b9b6a64a767dc34dcd5b9586d85d9"
   license "MIT"
   head "https://github.com/TeddyHuang-00/sshping.git", branch: "main"
-
-  bottle do
-    root_url "https://github.com/TeddyHuang-00/homebrew-app/releases/download/sshping-0.5.4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "7bfd80ca154b6de0516bd7a109f60103b66af1606779ea657380a3ebfc7a30a1"
-    sha256 cellar: :any,                 arm64_linux:  "a572a1c3e3d0582caec7467336dc9d9c650deab778877e448df5acd2f7253004"
-    sha256 cellar: :any,                 x86_64_linux: "b55d8b099faf364c53c0ae433d1cf584d9f020d437285586740e878e0ec25ae7"
-  end
 
   depends_on "rust" => :build
 
